@@ -9,9 +9,9 @@ function LoginPage() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const result = login(username, password);
+    const result = await login(username, password);
     if (!result.success) {
       setError(result.error);
     } else {
@@ -29,16 +29,27 @@ function LoginPage() {
     <div className="card">
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
-        <div>
+        <div style={{
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    
+  }}>
           <input
             type="text"
             placeholder="Username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             autoFocus
+            
           />
         </div>
-        <div>
+        <div style={{
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    
+  }}>
           <input
             type="password"
             placeholder="Password"
@@ -50,7 +61,10 @@ function LoginPage() {
         <button type="submit">Login</button>
       </form>
       <div style={{ marginTop: 16, color: '#666', fontSize: '0.96rem' }}>
-        <div>Try <b>admin/admin123</b> or <b>user/user123</b></div>
+        
+        <div style={{ marginTop: 4 }}>
+          Reviewers: use credentials created by admin.
+        </div>
       </div>
     </div>
   );

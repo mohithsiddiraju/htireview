@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import LoginPage from "./components/LoginPage";
 import Dashboard from "./components/Dashboard";
 import AdminPanel from "./components/AdminPanel";
+import ReviewerPanel from "./components/ReviewerPanel";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function AppRoutes() {
@@ -28,8 +29,21 @@ function AppRoutes() {
         }
       />
       <Route
+        path="/reviewer"
+        element={
+          <ProtectedRoute>
+            <ReviewerPanel />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/"
-        element={<Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />} 
+        element={
+          <Navigate
+            to={isAuthenticated ? "/dashboard" : "/login"}
+            replace
+          />
+        }
       />
     </Routes>
   );

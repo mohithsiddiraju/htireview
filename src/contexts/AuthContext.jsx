@@ -2,23 +2,36 @@ import React, { createContext, useState, useContext } from "react";
 
 const AuthContext = createContext();
 
-const users = [
-  { username: "admin", password: "admin123", role: "admin" },
-  { username: "user", password: "user123", role: "user" },
-];
+const API_BASE = "http://localhost:8080";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
 
-  const login = (username, password) => {
-    const found = users.find(
-      (u) => u.username === username && u.password === password
-    );
-    if (found) {
-      setUser({ username: found.username, role: found.role });
+  const login = async (username, password) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        return {
+          success: false,
+          error: text || "Invalid credentials",
+        };
+      }
+      const data = await res.json();
+      setUser({
+        id: data.id,
+        username,
+        name: data.displayName,
+        role: data.role,
+      });
       return { success: true };
+    } catch (e) {
+      return { success: false, error: e.message || "Login failed" };
     }
-    return { success: false, error: "Invalid credentials" };
   };
 
   const logout = () => setUser(null);

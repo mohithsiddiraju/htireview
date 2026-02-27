@@ -1,8 +1,8 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background: linear-gradient(120deg, #f0f2f8 0%, #d5eefd 100%);
-  font-family: 'Segoe UI', Arial, sans-serif;
+  background: radial-gradient(circle at top left, #e3f2fd 0, #bbdefb 20%, #f5f7fb 55%, #e3f2fd 100%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -11,59 +11,81 @@ body {
 
 .app-container, .card {
   background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 32px rgba(29, 87, 161, 0.09), 0 1.5px 8px rgba(120,180,220,0.10);
+  border-radius: 18px;
+  box-shadow:
+    0 18px 45px rgba(15, 76, 129, 0.18),
+    0 4px 15px rgba(15, 76, 129, 0.12);
   margin: 48px auto 0 auto;
-  padding: 32px 24px;
-  max-width: 360px;
+  padding: 28px 24px;
+  max-width: 420px;
   width: 90%;
+}
+
+.admin-card,
+.reviewer-card {
+  max-width: 980px;
+  width: 96%;
+  border: 1px solid rgba(144, 202, 249, 0.35);
 }
 
 h2 {
   margin-bottom: 20px;
-  color: #19437A;
-  font-size: 2rem;
-  letter-spacing: 1px;
+  color: #0d47a1;
+  font-size: 1.9rem;
+  letter-spacing: 0.03em;
 }
 
 input[type="text"],
-input[type="password"] {
+input[type="password"],
+select,
+textarea {
   width: 100%;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1.5px solid #adcceb;
-  padding: 10px;
+  padding: 10px 12px;
   font-size: 1rem;
   margin: 8px 0 16px 0;
-  background: #f7faff;
-  transition: border 0.2s;
+  background: linear-gradient(135deg,#f9fbff,#f3f7ff);
+  transition: border 0.18s, box-shadow 0.18s, background 0.18s;
+  box-shadow: 0 0 0 rgba(25, 118, 210, 0);
 }
 
 input[type="text"]:focus,
-input[type="password"]:focus {
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
   outline: none;
-  border-color: #6192e3;
-  background: #e3efff;
+  border-color: #1e88e5;
+  background: #e3f2fd;
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.18);
 }
 
 button {
   width: 100%;
   padding: 10px 0;
-  background: linear-gradient(90deg,#66a6ff,#89f7fe);
-  color: #19437A;
+  background: linear-gradient(90deg,#1e88e5,#64b5f6);
+  color: #e3f2fd;
   border: none;
-  border-radius: 8px;
-  font-size: 1.08rem;
+  border-radius: 999px;
+  font-size: 1.02rem;
   font-weight: 600;
-  letter-spacing: 1px;
-  box-shadow: 0 2px 12px 0 rgba(150,180,210,.08);
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 14px rgba(21,101,192,.27);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.16s, color 0.16s, transform 0.08s, box-shadow 0.16s;
   margin-top: 8px;
 }
 
 button:hover {
-  background: linear-gradient(90deg,#61c1ff,#63e2ec);
-  color: #143B67;
+  background: linear-gradient(90deg,#1976d2,#42a5f5);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 20px rgba(13,71,161,.36);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(13,71,161,.3);
 }
 
 .form-error {
@@ -77,13 +99,14 @@ button:hover {
 }
 
 .link {
-  color: #3393fa;
+  color: #1976d2;
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.2s;
+  transition: color 0.18s, text-shadow 0.18s;
 }
 .link:hover {
-  color: #1d6fc0;
+  color: #0d47a1;
+  text-shadow: 0 0 1px rgba(13,71,161,0.4);
 }
 
 /* Responsive tweaks */
